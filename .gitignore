@@ -42,6 +42,7 @@ next-env.d.ts
 
 # local working files — kept out of the deliverable repo
 .claude
+.superpowers
 /docs
 CLAUDE.md
 AGENTS.md

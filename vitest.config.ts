@@ -15,5 +15,8 @@ export default defineConfig({
     setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     passWithNoTests: true,
+    // MUI's ESM build does a directory import of react-transition-group that
+    // Node's ESM loader rejects — inline both so Vite's resolver handles them.
+    server: { deps: { inline: [/@mui/, /react-transition-group/] } },
   },
 });
