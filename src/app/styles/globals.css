@@ -1,0 +1,5 @@
+/* Minimal global reset on top of MUI CssBaseline. */
+html,
+body {
+  height: 100%;
+}

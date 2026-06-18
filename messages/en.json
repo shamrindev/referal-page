@@ -1,0 +1,10 @@
+{
+  "Meta": {
+    "title": "Referral program",
+    "description": "Referral program — invite friends and earn"
+  },
+  "ReferralPage": {
+    "title": "Referral program",
+    "initialized": "Project initialized. The referral page will live here."
+  }
+}
