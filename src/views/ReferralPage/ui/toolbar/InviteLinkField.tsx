@@ -2,10 +2,12 @@
 
 import { SaxCopyLinear } from '@meysam213/iconsax-react';
 import { tokens } from '@/shared/config/tokens';
-import { Box, IconButton, InputAdornment, Snackbar } from '@mui/material';
+import { IconButton, InputAdornment } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { useReferralStats } from '@/entities/ReferralStats';
 import { useCopyToClipboard } from '@/shared/lib/useCopyToClipboard';
+import { CopyFeedbackSnackbar } from '@/shared/ui/CopyFeedbackSnackbar';
+import { SaxIcon } from '@/shared/ui/SaxIcon';
 import { SoftTextField } from '@/shared/ui/SoftTextField';
 
 export function InviteLinkField() {
@@ -36,21 +38,10 @@ export function InviteLinkField() {
                     '&:active': { color: tokens.green.primary },
                   }}
                 >
-                  {/* Рамка 24×24 (Figma) с глифом 16px внутри. Иконки iconsax
-                      рендерятся в `1em` (props width/height игнорируются), поэтому
-                      размер глифа задаётся через fontSize. */}
-                  <Box
-                    sx={{
-                      width: 24,
-                      height: 24,
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      fontSize: 16,
-                    }}
-                  >
+                  {/* Рамка 24×24 (Figma) с глифом 16px внутри. */}
+                  <SaxIcon size={16} sx={{ width: 24, height: 24 }}>
                     <SaxCopyLinear />
-                  </Box>
+                  </SaxIcon>
                 </IconButton>
               </InputAdornment>
             ),
@@ -62,11 +53,7 @@ export function InviteLinkField() {
           '& .MuiOutlinedInput-root': { color: tokens.black.secondary },
         }}
       />
-      <Snackbar
-        open={copied}
-        message={t('linkCopied')}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      />
+      <CopyFeedbackSnackbar open={copied} message={t('linkCopied')} />
     </>
   );
 }

@@ -3,6 +3,7 @@
 import { useReferralStats } from '@/entities/ReferralStats';
 import { telegramShareUrl, whatsappShareUrl } from '@/shared/lib/shareLinks';
 import { TelegramIcon } from '@/shared/ui/icons';
+import { SaxIcon } from '@/shared/ui/SaxIcon';
 import { SaxCryptoWhatsappLinear } from '@meysam213/iconsax-react';
 import { Button, Stack } from '@mui/material';
 import { useTranslations } from 'next-intl';
@@ -33,9 +34,12 @@ export function ShareButtons() {
         rel="noopener noreferrer"
         variant="pill"
         disabled={!link}
-        // iconsax рендерится в 1em (width/height игнорируются), поэтому размер
-        // задаём через fontSize — заодно совпадает с TelegramIcon (19px) рядом.
-        startIcon={<SaxCryptoWhatsappLinear style={{ fontSize: 19 }} />}
+        // 19px — под стать соседнему TelegramIcon (19px).
+        startIcon={
+          <SaxIcon size={19}>
+            <SaxCryptoWhatsappLinear />
+          </SaxIcon>
+        }
       >
         {t('whatsapp')}
       </Button>

@@ -2,19 +2,17 @@
 
 import type { ReactNode } from 'react';
 import { CssBaseline, ThemeProvider } from '@mui/material';
-import { ReferralStoreProvider } from '@/entities/Referral';
-import { ReferralStatsProvider } from '@/entities/ReferralStats';
 import { theme } from './theme';
 
-// SSR-кэш Emotion поднят уровнем выше (AppRouterCacheProvider в серверном
-// layout), поэтому здесь остаются только тема, baseline и сторы данных.
+// Только глобальные, общие для всех страниц провайдеры: тема + baseline.
+// SSR-кэш Emotion и i18n подняты в серверный layout. Сторы данных НЕ держим здесь —
+// они скоупятся к своей странице (см. ReferralPage), иначе каждый роут инстанцировал
+// бы все сторы и тянул бы их запросы, даже если они ему не нужны.
 export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <ReferralStatsProvider>
-        <ReferralStoreProvider>{children}</ReferralStoreProvider>
-      </ReferralStatsProvider>
+      {children}
     </ThemeProvider>
   );
 }

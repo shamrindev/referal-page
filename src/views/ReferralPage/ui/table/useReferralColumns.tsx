@@ -5,18 +5,15 @@ import { tokens } from '@/shared/config/tokens';
 import { Box, Stack, Typography } from '@mui/material';
 import type { GridColDef, GridRenderCellParams } from '@mui/x-data-grid';
 import { useTranslations } from 'next-intl';
-import {
-  ActionStatusText,
-  CreditDateCell,
-  MonthsBadge,
-  MyCreditsCell,
-  PaymentStatusBadge,
-  ReferralActionCell,
-  ReferralAvatar,
-  ReferralDate,
-  referralAccent,
-  type Referral,
-} from '@/entities/Referral';
+import { referralAccent, type Referral } from '@/entities/Referral';
+import { ActionStatusText } from './cells/ActionStatusText';
+import { CreditDateCell } from './cells/CreditDateCell';
+import { MonthsBadge } from './cells/MonthsBadge';
+import { MyCreditsCell } from './cells/MyCreditsCell';
+import { PaymentStatusBadge } from './cells/PaymentStatusBadge';
+import { ReferralActionCell } from './cells/ReferralActionCell';
+import { ReferralAvatar } from './cells/ReferralAvatar';
+import { ReferralDate } from './cells/ReferralDate';
 
 type Cell = GridRenderCellParams<Referral>;
 

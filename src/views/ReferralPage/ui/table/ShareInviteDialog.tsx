@@ -2,7 +2,7 @@
 
 import type { ComponentType, SVGProps } from 'react';
 import { CloseRounded } from '@mui/icons-material';
-import { Box, Button, Dialog, IconButton, Snackbar, Stack, Typography } from '@mui/material';
+import { Box, Button, Dialog, IconButton, Stack, Typography } from '@mui/material';
 import {
   SaxCryptoFacebookLinear,
   SaxCryptoGoogle1Linear,
@@ -18,6 +18,7 @@ import {
   whatsappShareUrl,
 } from '@/shared/lib/shareLinks';
 import { useCopyToClipboard } from '@/shared/lib/useCopyToClipboard';
+import { CopyFeedbackSnackbar } from '@/shared/ui/CopyFeedbackSnackbar';
 import { GiftIcon, TelegramIcon } from '@/shared/ui/icons';
 
 type IconComponent = ComponentType<SVGProps<SVGSVGElement>>;
@@ -170,11 +171,7 @@ export function ShareInviteDialog({ open, onClose }: { open: boolean; onClose: (
         </Stack>
       </Dialog>
 
-      <Snackbar
-        open={copied}
-        message={t('linkCopied')}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-      />
+      <CopyFeedbackSnackbar open={copied} message={t('linkCopied')} />
     </>
   );
 }

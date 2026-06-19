@@ -3,7 +3,7 @@
 import { Stack, Typography } from '@mui/material';
 import { useFormatter, useTranslations } from 'next-intl';
 import { tokens } from '@/shared/config/tokens';
-import { daysAgo } from '../lib/derive';
+import { daysAgo, parseISODate, SHORT_DATE_FORMAT } from '@/shared/lib/date';
 
 export function ReferralDate({
   iso,
@@ -16,12 +16,20 @@ export function ReferralDate({
 }) {
   const t = useTranslations('Referrals');
   const format = useFormatter();
+  const date = parseISODate(iso);
+
+  if (!date) {
+    return (
+      <Typography sx={{ fontSize: 14, color: tokens.black.secondary }}>{t('none')}</Typography>
+    );
+  }
+
   const days = daysAgo(iso, now);
 
   return (
     <Stack spacing={0.25} sx={{ alignItems: align === 'right' ? 'flex-end' : 'flex-start' }}>
       <Typography sx={{ fontSize: 14, color: tokens.black.primary }}>
-        {format.dateTime(new Date(iso), { day: '2-digit', month: '2-digit', year: '2-digit' })}
+        {format.dateTime(date, SHORT_DATE_FORMAT)}
       </Typography>
       <Typography sx={{ fontSize: 12, color: tokens.grey.icon, whiteSpace: 'nowrap' }}>
         {days === 0 ? t('today') : t('daysAgo', { n: days })}

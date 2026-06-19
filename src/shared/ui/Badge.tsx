@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
-import { Box, type SxProps, type Theme } from '@mui/material';
-import { combineSx } from '@/shared/lib/sx';
+import { Box } from '@mui/material';
 
 export interface BadgeProps {
   children: ReactNode;
@@ -8,51 +7,29 @@ export interface BadgeProps {
   color?: string;
   /** Готовое CSS-значение цвета (например, токен), не путь в палитре темы. */
   bgcolor?: string;
+  /** Минимальная ширина для счётчиков, чтобы однозначные числа не схлопывались. */
   minWidth?: number;
-  weight?: number;
-  paddingX?: number;
-  paddingY?: number;
-  radius?: number | string;
-  fontSize?: number;
-  sx?: SxProps<Theme>;
 }
 
-// Дефолты — каноничная геометрия пилюли из Figma, общая для всех чипов таблицы.
-// Переопределять стоит только тон (и minWidth для счётчиков), но не размеры — иначе пилюли разъедутся.
-export function Badge({
-  children,
-  color,
-  bgcolor,
-  minWidth,
-  weight = 500,
-  paddingX = 1.25,
-  paddingY = 0.5,
-  radius = '8px',
-  fontSize = 14,
-  sx,
-}: BadgeProps) {
+// Каноничная геометрия пилюли из Figma — общий источник для статичного Badge и его
+// интерактивных двойников (кнопка-действие), чтобы чипы таблицы не разъезжались.
+export const badgePillSx = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  whiteSpace: 'nowrap',
+  lineHeight: 1.4,
+  px: 1.25,
+  py: 0.5,
+  borderRadius: '8px',
+  fontSize: 14,
+  fontWeight: 500,
+} as const;
+
+// Чип таблицы: геометрия фиксирована, варьируется только тон (и minWidth для счётчиков).
+export function Badge({ children, color, bgcolor, minWidth }: BadgeProps) {
   return (
-    <Box
-      component="span"
-      sx={combineSx(
-        {
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          whiteSpace: 'nowrap',
-          lineHeight: 1.4,
-          px: paddingX,
-          py: paddingY,
-          borderRadius: radius,
-          fontSize,
-          fontWeight: weight,
-          minWidth,
-          color,
-          bgcolor,
-        },
-        sx,
-      )}
-    >
+    <Box component="span" sx={{ ...badgePillSx, minWidth, color, bgcolor }}>
       {children}
     </Box>
   );

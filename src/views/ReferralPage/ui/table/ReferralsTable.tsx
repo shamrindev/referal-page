@@ -7,10 +7,11 @@ import { Box, Stack, useMediaQuery } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 import { observer } from 'mobx-react-lite';
 import { useNow, useTranslations } from 'next-intl';
-import { ReferralCard, ReferralCardSkeleton, useReferralsStore } from '@/entities/Referral';
+import { useReferralsStore } from '@/entities/Referral';
 import { FIXED_SHELL_MEDIA, FIXED_SHELL_QUERY } from '@/shared/config/layout';
 import { ErrorState } from '@/shared/ui/ErrorState';
-import { useReferralColumns } from '../../lib/useReferralColumns';
+import { ReferralCard, ReferralCardSkeleton } from './ReferralCard';
+import { useReferralColumns } from './useReferralColumns';
 import { ReferralsEmptyState } from './ReferralsEmptyState';
 import { ShareInviteDialog } from './ShareInviteDialog';
 

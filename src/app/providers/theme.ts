@@ -149,6 +149,12 @@ export const theme = createTheme({
           '& .MuiDataGrid-columnHeader:focus, & .MuiDataGrid-columnHeader:focus-within': {
             outline: 'none',
           },
+          // Но возвращаем видимый фокус для клавиатуры: DataGrid двигает roving-фокус
+          // по ячейкам, и без индикатора теряется позиция (мыши кольцо не показываем).
+          '& .MuiDataGrid-cell:focus-visible, & .MuiDataGrid-columnHeader:focus-visible': {
+            outline: `2px solid ${theme.palette.primary.main}`,
+            outlineOffset: -2,
+          },
           '& .MuiDataGrid-overlay': { backgroundColor: theme.palette.background.paper },
         }),
       },

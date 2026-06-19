@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { renderHook } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it } from 'vitest';
-import messages from '../../../../messages/ru.json';
+import messages from '../../../../../messages/ru.json';
 import { useReferralColumns } from './useReferralColumns';
 
 function wrapper({ children }: { children: ReactNode }) {

@@ -84,36 +84,43 @@ function StatsContent({ stats }: { stats: ReferralStats }) {
         sx={{ px: { xs: 0, lg: 0.5 }, justifyContent: 'center', minWidth: 170 }}
       >
         <Typography variant="statLabel">{t('earnedTotal')}</Typography>
-        <Typography sx={{ color: tokens.green.primary, fontSize: 28, fontWeight: 700, lineHeight: 1.1 }}>
+        <Typography
+          sx={{ color: tokens.green.primary, fontSize: 28, fontWeight: 400, lineHeight: 1.1 }}
+        >
           {formatMoney(totalEarned)}
         </Typography>
       </Stack>
 
       <VDivider />
 
-      <Stack spacing={0.25} sx={{ justifyContent: 'center', minWidth: 200 }}>
-        <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center' }}>
+      <Stack direction="row" spacing={2} sx={{ alignItems: 'center', minWidth: 200 }}>
+        <Stack spacing={0.25} sx={{ justifyContent: 'center' }}>
           <Typography variant="statLabel">{t('balance')}</Typography>
-          <Button
-            size="small"
-            sx={{
-              minWidth: 0,
-              px: 1.5,
-              py: 0.25,
-              fontSize: 13,
-              color: tokens.black.primary,
-              bgcolor: 'action.hover',
-              borderRadius: 1.5,
-              '&:hover': { bgcolor: 'action.selected' },
-            }}
+          {/* Баланс по дизайну — Body / Font-XS (16), Regular. */}
+          <Typography
+            sx={{ color: tokens.green.primary, fontSize: 16, fontWeight: 400, lineHeight: 1.1 }}
           >
-            {t('pay')}
-          </Button>
+            {formatMoney(balance)}
+          </Typography>
+          <Typography variant="statCaption" sx={{ color: tokens.grey.icon }}>
+            {t('canSpendOnPro')}
+          </Typography>
         </Stack>
-        <Typography sx={{ color: tokens.green.primary, fontSize: 22, fontWeight: 700, lineHeight: 1.1 }}>
-          {formatMoney(balance)}
-        </Typography>
-        <Typography variant="statCaption">{t('canSpendOnPro')}</Typography>
+        <Button
+          sx={{
+            minWidth: 0,
+            px: 2,
+            py: 0.75,
+            fontSize: 15,
+            color: tokens.black.primary,
+            bgcolor: 'action.hover',
+            borderRadius: 1,
+            whiteSpace: 'nowrap',
+            '&:hover': { bgcolor: 'action.selected' },
+          }}
+        >
+          {t('pay')}
+        </Button>
       </Stack>
 
       <VDivider />

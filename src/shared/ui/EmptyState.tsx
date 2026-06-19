@@ -12,9 +12,12 @@ export interface EmptyStateProps {
 }
 
 // Весь текст приходит от вызывающей стороны — у примитива нет собственных строк (i18n снаружи).
+// role/aria-live: смену результата (например, фильтр свёл список к нулю) озвучивает скринридер.
 export function EmptyState({ icon, title, description, action, sx }: EmptyStateProps) {
   return (
     <Stack
+      role="status"
+      aria-live="polite"
       spacing={1.5}
       sx={combineSx({ alignItems: 'center', textAlign: 'center', py: { xs: 6, md: 9 }, px: 2 }, sx)}
     >

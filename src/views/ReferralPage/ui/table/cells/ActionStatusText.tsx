@@ -3,7 +3,7 @@
 import { Typography } from '@mui/material';
 import { tokens } from '@/shared/config/tokens';
 import { useTranslations } from 'next-intl';
-import { ActionStatus } from '../model/types';
+import { ActionStatus } from '@/entities/Referral';
 
 const LABEL_KEY = {
   [ActionStatus.Active]: 'action.active',
@@ -15,6 +15,8 @@ const LABEL_KEY = {
 export function ActionStatusText({ status }: { status: ActionStatus }) {
   const t = useTranslations('Referrals');
   return (
-    <Typography sx={{ fontSize: 14, color: tokens.black.primary }}>{t(LABEL_KEY[status])}</Typography>
+    <Typography sx={{ fontSize: 14, color: tokens.black.primary }}>
+      {t(LABEL_KEY[status])}
+    </Typography>
   );
 }

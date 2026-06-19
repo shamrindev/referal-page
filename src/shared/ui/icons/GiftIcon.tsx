@@ -1,10 +1,6 @@
 import type { SVGProps } from 'react';
 
-/**
- * Gift icon vendored from the Figma "share" dialog. Monochrome — `fill` uses
- * `currentColor`, so callers drive the colour via MUI `color` (the design uses
- * the brand `green.paidText` shade).
- */
+// Вендорнут из Figma (диалог «Поделиться»); монохромный — fill currentColor, цвет задаёт MUI color.
 export function GiftIcon({ width = 30, height = 30, ...props }: SVGProps<SVGSVGElement>) {
   return (
     <svg

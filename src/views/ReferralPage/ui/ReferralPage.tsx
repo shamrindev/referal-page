@@ -1,13 +1,25 @@
-import { Box, Card, Stack } from '@mui/material';
+import { ReferralStoreProvider } from '@/entities/Referral';
+import { ReferralStatsProvider } from '@/entities/ReferralStats';
+import { FIXED_SHELL_MEDIA } from '@/shared/config/layout';
 import { tokens } from '@/shared/config/tokens';
 import { AppHeader } from '@/widgets/AppHeader';
 import { AppSidebar } from '@/widgets/AppSidebar';
-import { FIXED_SHELL_MEDIA } from '@/shared/config/layout';
+import { Box, Card, Stack } from '@mui/material';
 import { StatsOverview } from './stats/StatsOverview';
 import { ReferralsTable } from './table/ReferralsTable';
 import { ReferralToolbar } from './toolbar/ReferralToolbar';
 
 export function ReferralPage() {
+  return (
+    <ReferralStatsProvider>
+      <ReferralStoreProvider>
+        <ReferralPageLayout />
+      </ReferralStoreProvider>
+    </ReferralStatsProvider>
+  );
+}
+
+function ReferralPageLayout() {
   return (
     <Box
       sx={{

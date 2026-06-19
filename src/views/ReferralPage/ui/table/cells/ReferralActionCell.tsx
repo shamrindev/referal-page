@@ -3,9 +3,8 @@
 import { ButtonBase } from '@mui/material';
 import { useTranslations } from 'next-intl';
 import { tokens } from '@/shared/config/tokens';
-import { Badge } from '@/shared/ui/Badge';
-import { referralAction } from '../lib/derive';
-import { ActionStatus, ReferralAction } from '../model/types';
+import { Badge, badgePillSx } from '@/shared/ui/Badge';
+import { ActionStatus, ReferralAction, referralAction } from '@/entities/Referral';
 
 const LABEL_KEY = {
   [ReferralAction.None]: 'actionButton.none',
@@ -47,16 +46,11 @@ export function ReferralActionCell({
       onClick={onAction}
       aria-label={label}
       sx={{
-        // Интерактивный двойник серой пилюли Badge: та же геометрия, зелёный лейбл.
-        fontSize: 14,
-        fontWeight: 500,
-        lineHeight: 1.4,
+        // Интерактивный двойник серой пилюли Badge: геометрия — общая (badgePillSx),
+        // локально добавляем зелёный тон и состояния hover/focus.
+        ...badgePillSx,
         color: tokens.green.primary,
         bgcolor: tokens.grey.primary,
-        borderRadius: '8px',
-        px: 1.25,
-        py: 0.5,
-        whiteSpace: 'nowrap',
         transition: 'background-color 0.15s',
         '&:hover': { bgcolor: tokens.border },
         '&:focus-visible': {

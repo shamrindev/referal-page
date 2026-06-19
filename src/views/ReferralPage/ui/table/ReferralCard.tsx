@@ -4,16 +4,15 @@ import type { ReactNode } from 'react';
 import { tokens } from '@/shared/config/tokens';
 import { Box, Divider, Skeleton, Stack, Typography } from '@mui/material';
 import { useTranslations } from 'next-intl';
-import { referralAccent } from '../lib/derive';
-import type { Referral } from '../model/types';
-import { ActionStatusText } from './ActionStatusText';
-import { CreditDateCell } from './CreditDateCell';
-import { MonthsBadge } from './MonthsBadge';
-import { MyCreditsCell } from './MyCreditsCell';
-import { PaymentStatusBadge } from './PaymentStatusBadge';
-import { ReferralActionCell } from './ReferralActionCell';
-import { ReferralAvatar } from './ReferralAvatar';
-import { ReferralDate } from './ReferralDate';
+import { referralAccent, type Referral } from '@/entities/Referral';
+import { ActionStatusText } from './cells/ActionStatusText';
+import { CreditDateCell } from './cells/CreditDateCell';
+import { MonthsBadge } from './cells/MonthsBadge';
+import { MyCreditsCell } from './cells/MyCreditsCell';
+import { PaymentStatusBadge } from './cells/PaymentStatusBadge';
+import { ReferralActionCell } from './cells/ReferralActionCell';
+import { ReferralAvatar } from './cells/ReferralAvatar';
+import { ReferralDate } from './cells/ReferralDate';
 
 // Пара <dt>/<dd> в обёртке-div (валидно внутри <dl>), чтобы скринридеры
 // озвучивали их связь.
@@ -24,7 +23,10 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
       spacing={2}
       sx={{ justifyContent: 'space-between', alignItems: 'center' }}
     >
-      <Typography component="dt" sx={{ fontSize: 13, color: tokens.black.secondary, flexShrink: 0 }}>
+      <Typography
+        component="dt"
+        sx={{ fontSize: 13, color: tokens.black.secondary, flexShrink: 0 }}
+      >
         {label}
       </Typography>
       <Box component="dd" sx={{ m: 0, textAlign: 'right', minWidth: 0 }}>

@@ -25,6 +25,7 @@ export function ErrorState({
 }: ErrorStateProps) {
   return (
     <Stack
+      role="alert"
       spacing={1.5}
       sx={combineSx(
         {

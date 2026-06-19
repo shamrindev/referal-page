@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { tokens } from '@/shared/config/tokens';
 import { Badge } from '@/shared/ui/Badge';
-import { PaymentStatus } from '../model/types';
+import { PaymentStatus } from '@/entities/Referral';
 
 const LABEL_KEY = {
   [PaymentStatus.Paid]: 'payment.paid',

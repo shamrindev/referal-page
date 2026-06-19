@@ -13,6 +13,7 @@ import {
   RadioGroup,
 } from '@mui/material';
 import { tokens } from '@/shared/config/tokens';
+import { SaxIcon } from './SaxIcon';
 
 export interface PopoverOption<T extends string> {
   value: T;
@@ -53,17 +54,9 @@ export function PopoverSelect<T extends string>({
   const face = (
     <>
       {icon ? (
-        <Box
-          sx={{
-            display: 'inline-flex',
-            // Иконки iconsax рендерятся в 1em (пропсы width/height игнорируются),
-            // поэтому размер задаём здесь через fontSize.
-            fontSize: 20,
-            color: active ? tokens.green.primary : tokens.black.secondary,
-          }}
-        >
+        <SaxIcon size={20} sx={{ color: active ? tokens.green.primary : tokens.black.secondary }}>
           {icon}
-        </Box>
+        </SaxIcon>
       ) : null}
       <Box
         component="span"
@@ -142,7 +135,7 @@ export function PopoverSelect<T extends string>({
               border: '1px solid',
               borderColor: 'divider',
               borderRadius: RADIUS,
-              boxShadow: '0 12px 24px -8px rgba(16, 24, 40, 0.12)',
+              boxShadow: tokens.shadow.popover,
               overflow: 'hidden',
             },
           },
