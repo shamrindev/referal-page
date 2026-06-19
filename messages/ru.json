@@ -3,8 +3,110 @@
     "title": "Реферальная программа",
     "description": "Реферальная программа — приглашайте друзей и зарабатывайте"
   },
-  "ReferralPage": {
+  "Header": {
     "title": "Реферальная программа",
-    "initialized": "Проект инициализирован. Здесь будет реферальная страница."
+    "language": "Язык интерфейса",
+    "walletAria": "Кошелёк, баланс {balance}"
+  },
+  "Sidebar": {
+    "primary": "Основная навигация",
+    "activity": "Активность",
+    "statistics": "Статистика",
+    "broadcasts": "Рассылки",
+    "referrals": "Рефералы",
+    "userName": "Иван"
+  },
+  "Stats": {
+    "earnedTotal": "Вы заработали всего",
+    "balance": "Баланс",
+    "pay": "Оплатить",
+    "canSpendOnPro": "Можно потратить на PRO",
+    "hold": "HOLD ({days, plural, one {# день} few {# дня} many {# дней} other {# дней}})",
+    "of": "из",
+    "team": "Команда",
+    "showQr": "Показать QR-код",
+    "qrCopied": "QR код скопирован",
+    "level": "{n} уровень",
+    "errorTitle": "Не удалось загрузить статистику",
+    "retry": "Повторить"
+  },
+  "Referrals": {
+    "heading": "Приглашенные друзья",
+    "searchPlaceholder": "Поиск реферала",
+    "searchAria": "Поиск реферала по имени или ID",
+    "copyLinkLabel": "Скопировать ссылку",
+    "copyLinkAria": "Скопировать реферальную ссылку",
+    "linkCopied": "Ссылка скопирована",
+    "shareLabel": "Поделиться в мессенджерах",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "google": "Google",
+    "createLabel": "Создать",
+    "namedInvite": "Именное приглашение",
+    "shareText": "Присоединяйтесь по моей реферальной ссылке",
+    "share": {
+      "title": "Поделиться",
+      "subtitle": "Отправьте в мессенджеры или соц.сети",
+      "send": "Отправить",
+      "back": "Назад",
+      "close": "Закрыть"
+    },
+    "tableAria": "Список приглашённых друзей",
+    "column": {
+      "id": "ID",
+      "referral": "Реферал",
+      "level": "Уровень",
+      "registeredAt": "Дата регистрации",
+      "actionStatus": "Статус действия",
+      "paymentStatus": "Статус оплаты",
+      "monthsOnPro": "Месяцев на PRO",
+      "creditedAt": "Дата зачисления",
+      "myCredits": "Мои зачисления",
+      "action": "Действие"
+    },
+    "line": "{n} линия",
+    "today": "сегодня",
+    "daysAgo": "{n, plural, one {# день} few {# дня} many {# дней} other {# дней}} назад",
+    "none": "Нет",
+    "percent": "{value} %",
+    "perMonth": "{value} $/мес.",
+    "actionButton": {
+      "none": "Нет",
+      "send_reminder": "Отправить напоминание",
+      "send_discount": "Отправить скидку"
+    },
+    "action": {
+      "active": "Активный",
+      "viewed_invite": "Посмотрел приглашение",
+      "created_account": "Создал аккаунт",
+      "inactive": "Неактивен"
+    },
+    "payment": {
+      "paid": "Оплачено",
+      "no_action": "Нет действий",
+      "churned": "Отключившийся"
+    },
+    "filterActionTitle": "Статус приглашенного",
+    "filterViewedInvite": "Приглашение просмотрено",
+    "filterPaymentTitle": "Статус оплаты",
+    "filterAll": "Все",
+    "filterPaid": "Оплаченные",
+    "filterUnpaid": "Неоплаченные",
+    "sortTitle": "Сортировка",
+    "sort": {
+      "default": "По умолчанию",
+      "newest": "Сначала новые",
+      "oldest": "Сначала старые",
+      "most_profitable": "Сначала прибыльные",
+      "line_1_first": "Сначала 1 линия",
+      "line_2_first": "Сначала 2 линия"
+    },
+    "emptyTitle": "Ничего не найдено",
+    "emptyDescription": "Измените запрос или сбросьте фильтры",
+    "reset": "Сбросить фильтры",
+    "errorTitle": "Не удалось загрузить рефералов",
+    "errorDescription": "Проверьте соединение и попробуйте снова",
+    "retry": "Повторить"
   }
 }

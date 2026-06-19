@@ -1,11 +1,10 @@
-import { hasLocale } from 'next-intl';
 import { getRequestConfig } from 'next-intl/server';
-import { routing } from './routing';
+import { resolveLocale } from './resolveLocale';
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  // `requestLocale` is the matched `[locale]` segment (Promise in next-intl v4).
-  const requested = await requestLocale;
-  const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
+// «Без i18n-роутинга»: сегмент URL игнорируем, локаль на каждый запрос
+// берём из cookie + Accept-Language.
+export default getRequestConfig(async () => {
+  const locale = await resolveLocale();
 
   return {
     locale,

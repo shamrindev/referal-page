@@ -3,8 +3,110 @@
     "title": "Referral program",
     "description": "Referral program — invite friends and earn"
   },
-  "ReferralPage": {
+  "Header": {
     "title": "Referral program",
-    "initialized": "Project initialized. The referral page will live here."
+    "language": "Interface language",
+    "walletAria": "Wallet, balance {balance}"
+  },
+  "Sidebar": {
+    "primary": "Main navigation",
+    "activity": "Activity",
+    "statistics": "Statistics",
+    "broadcasts": "Broadcasts",
+    "referrals": "Referrals",
+    "userName": "Ivan"
+  },
+  "Stats": {
+    "earnedTotal": "You earned in total",
+    "balance": "Balance",
+    "pay": "Pay",
+    "canSpendOnPro": "Can be spent on PRO",
+    "hold": "HOLD ({days, plural, one {# day} other {# days}})",
+    "of": "of",
+    "team": "Team",
+    "showQr": "Show QR code",
+    "qrCopied": "QR code copied",
+    "level": "Level {n}",
+    "errorTitle": "Couldn't load stats",
+    "retry": "Retry"
+  },
+  "Referrals": {
+    "heading": "Invited friends",
+    "searchPlaceholder": "Search referral",
+    "searchAria": "Search referrals by name or ID",
+    "copyLinkLabel": "Copy link",
+    "copyLinkAria": "Copy referral link",
+    "linkCopied": "Link copied",
+    "shareLabel": "Share in messengers",
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "facebook": "Facebook",
+    "google": "Google",
+    "createLabel": "Create",
+    "namedInvite": "Named invite",
+    "shareText": "Join with my referral link",
+    "share": {
+      "title": "Share",
+      "subtitle": "Send via messengers or social networks",
+      "send": "Send",
+      "back": "Back",
+      "close": "Close"
+    },
+    "tableAria": "List of invited friends",
+    "column": {
+      "id": "ID",
+      "referral": "Referral",
+      "level": "Level",
+      "registeredAt": "Registration date",
+      "actionStatus": "Action status",
+      "paymentStatus": "Payment status",
+      "monthsOnPro": "Months on PRO",
+      "creditedAt": "Credit date",
+      "myCredits": "My credits",
+      "action": "Action"
+    },
+    "line": "Line {n}",
+    "today": "today",
+    "daysAgo": "{n, plural, one {# day} other {# days}} ago",
+    "none": "None",
+    "percent": "{value}%",
+    "perMonth": "{value} $/mo",
+    "actionButton": {
+      "none": "None",
+      "send_reminder": "Send reminder",
+      "send_discount": "Send discount"
+    },
+    "action": {
+      "active": "Active",
+      "viewed_invite": "Viewed invite",
+      "created_account": "Created account",
+      "inactive": "Inactive"
+    },
+    "payment": {
+      "paid": "Paid",
+      "no_action": "No actions",
+      "churned": "Churned"
+    },
+    "filterActionTitle": "Invitee status",
+    "filterViewedInvite": "Invitation viewed",
+    "filterPaymentTitle": "Payment status",
+    "filterAll": "All",
+    "filterPaid": "Paid",
+    "filterUnpaid": "Unpaid",
+    "sortTitle": "Sorting",
+    "sort": {
+      "default": "Default",
+      "newest": "Newest first",
+      "oldest": "Oldest first",
+      "most_profitable": "Most profitable first",
+      "line_1_first": "Line 1 first",
+      "line_2_first": "Line 2 first"
+    },
+    "emptyTitle": "Nothing found",
+    "emptyDescription": "Adjust your query or reset the filters",
+    "reset": "Reset filters",
+    "errorTitle": "Couldn't load referrals",
+    "errorDescription": "Check your connection and try again",
+    "retry": "Retry"
   }
 }
